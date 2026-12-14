@@ -1,0 +1,65 @@
+---
+import Text from "@/components/Text.astro";
+import Layout from "../layouts/Layout.astro";
+import IconButton from "@/components/button/IconButton.astro";
+import GithubIcon from "@/components/icons/GithubIcon.astro";
+import EmailIcon from "@/components/icons/EmailIcon.astro";
+import PdfIcon from "@/components/icons/PdfIcon.astro";
+---
+
+<Layout>
+  <section class="social">
+    <IconButton
+      as="a"
+      href="https://github.com/PhoenixAissa"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Aissa Bedr Github - PhoenixAissa"
+    >
+      <GithubIcon aria-hidden="true" focusable="false" />
+    </IconButton>
+    <IconButton
+      as="a"
+      href="mailto:aissadev1@gmail.com"
+      aria-label="Contact Aissa Bedr - Email"
+    >
+      <EmailIcon aria-hidden="true" focusable="false" />
+    </IconButton>
+    <IconButton
+      as="a"
+      href="Resume.pdf"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Aissa Bedr Resume"
+    >
+      <PdfIcon aria-hidden="true" focusable="false" />
+    </IconButton>
+  </section>
+  <section class="about">
+    <Text>
+      Hello! This is <span class="my-name">Aissa Bedr</span>
+    </Text>
+    <Text>I am a web developer with 5 years of experience.</Text>
+    <Text>Besides coding, I write blogs and I do digital sketching.</Text>
+  </section>
+</Layout>
+
+<style>
+  .social {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .about {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 32px;
+  }
+
+  .my-name {
+    font-family: var(--font-montserrat);
+    font-weight: 600;
+  }
+</style>

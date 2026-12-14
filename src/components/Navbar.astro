@@ -1,0 +1,65 @@
+---
+const links = [
+  { name: "About", path: "/" },
+  { name: "Projects", path: "/projects" },
+  { name: "Blog", path: "/blog" },
+];
+
+const normalizePath = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const currentPath = normalizePath(Astro.url.pathname);
+---
+
+<nav class="navbar">
+  {links.map((link, index) => {
+    return (
+      <div class="link-wrapper">
+        <a
+          class="link"
+          href={link.path}
+          data-state={link.path === currentPath ? "active" : ""}
+          aria-label={"Aissa Bedr - " + link.name}
+        >
+          {link.name}
+        </a>
+        {index !== links.length - 1 && <span class="link-separator">/</span>}
+      </div>
+    );
+  })}
+</nav>
+
+<style>
+  .navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .link-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .link {
+    font-size: 22px;
+    color: var(--text-muted);
+    font-family: var(--font-montserrat);
+  }
+
+  .link[data-state="active"] {
+    color: var(--foreground);
+  }
+
+  .link-separator {
+    font-size: 22px;
+    color: var(--foreground);
+  }
+
+  @media (min-width: 768px) {
+    .link,
+    .link-separator {
+      font-size: 32px;
+    }
+  }
+</style>

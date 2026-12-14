@@ -1,0 +1,11 @@
+---
+import Button, { type Props as ButtonProps } from "./Button.astro";
+
+type Props = ButtonProps;
+
+const { iconSize = "2", ...rest } = Astro.props;
+---
+
+<Button iconSize={iconSize} isIcon {...rest}>
+  <slot />
+</Button>

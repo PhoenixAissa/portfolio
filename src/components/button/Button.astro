@@ -1,0 +1,157 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type AsElement = "button" | "a";
+type Variant = "primary" | "secondary" | "outline" | "background";
+type IconSize = "1" | "2" | "3" | "4";
+
+type BaseProps = {
+  as?: AsElement;
+  variant?: Variant;
+  iconSize?: IconSize;
+  isIcon?: boolean;
+};
+
+export type Props = BaseProps &
+  (
+    | ({ as?: "button" } & HTMLAttributes<"button">)
+    | ({ as: "a" } & HTMLAttributes<"a">)
+  );
+
+const {
+  as = "button",
+  variant = "primary",
+  iconSize = "2",
+  isIcon = false,
+  class: className,
+  ...rest
+} = Astro.props;
+
+const Tag = as;
+---
+
+<Tag
+  type={
+    Tag === "button"
+      ? (rest as HTMLAttributes<"button">).type
+        ? "button"
+        : undefined
+      : undefined
+  }
+  class:list={[
+    "btn",
+    `btn-${variant}`,
+    isIcon ? `icon-size-${iconSize}` : "default-btn",
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border-radius: 8px;
+    font-family: var(--font-tajawal);
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.4;
+    letter-spacing: 0;
+    border: none;
+    outline: none;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease,
+      border-color 0.25s ease;
+  }
+
+  .default-btn {
+    width: fit-content;
+    padding-block: 11px;
+    padding-inline: 22px;
+    font-size: 18px;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+  }
+
+  .btn-secondary {
+    background-color: var(--primary-soft);
+    color: var(--primary-foreground);
+    border: 1px solid var(--primary-foreground);
+  }
+
+  .btn-outline {
+    background-color: transparent;
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover {
+    background-color: var(--primary-soft);
+    color: var(--primary-foreground);
+    border-color: var(--primary-foreground);
+  }
+
+  .btn-background {
+    background-color: var(--background);
+    color: var(--foreground);
+    border: 1px solid var(--border);
+  }
+  .btn-background:hover {
+    color: var(--primary-foreground);
+    border-color: var(--primary-foreground);
+  }
+
+  .icon-size-1 {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+  }
+  .icon-size-1 :global(svg) {
+    width: 14px;
+    height: 14px;
+  }
+
+  .icon-size-2 {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .icon-size-2 :global(svg) {
+    width: 16px;
+    height: 16px;
+  }
+
+  .icon-size-3 {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+  }
+  .icon-size-3 :global(svg) {
+    width: 20px;
+    height: 20px;
+  }
+
+  .icon-size-4 {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+  }
+  .icon-size-4 :global(svg) {
+    width: 24px;
+    height: 24px;
+  }
+</style>

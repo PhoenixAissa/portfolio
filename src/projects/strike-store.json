@@ -1,0 +1,12 @@
+{
+  "slug": "strike-store",
+  "name": "Strike Store",
+  "description": "Blood Strike accounts market",
+  "link": "https://strike-store.vercel.app",
+  "images": [
+    "projects/strike-store/1.png",
+    "projects/strike-store/2.png",
+    "projects/strike-store/3.png"
+  ],
+  "details": "This store was for a friend of mine, I had to implement an accounts showcase for his favourite game. I used Next js and first time using Supabase."
+}

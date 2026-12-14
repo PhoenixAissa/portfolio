@@ -1,0 +1,45 @@
+:root {
+  --background: #ffffff;
+  --foreground: #333333;
+  --bg-muted: #f0f4f9;
+  --text-muted: #667085;
+  --primary: #333333;
+  --card: #f0f4f9;
+  --card-foreground: #333333;
+  --border: #c4c7c5;
+  --border-muted: #dce3ed;
+  --overlay: rgba(0, 0, 0, 0.5);
+
+  --card-radius: 16px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-merriweather);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+button {
+  font-family: var(--font-montserrat);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+hr {
+  border: 1px solid var(--border-muted);
+}

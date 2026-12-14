@@ -1,0 +1,164 @@
+---
+import Image from "astro/components/Image.astro";
+import IconButton from "./button/IconButton.astro";
+import { resolveAssetImage } from "@/utils/asset-image";
+
+interface Props {
+  images?: string[];
+}
+
+const { images = [] } = Astro.props;
+
+const formatIndex = (value: number) => value.toString().padStart(2, "0");
+const totalLabel = formatIndex(images.length);
+---
+
+{images.length > 0 && (
+  <div class="slider-container" data-image-slider data-total={images.length}>
+    <div class="image-wrapper" data-image-wrapper>
+      {images.map(async (src, index) => {
+        const imageMetaData = await resolveAssetImage(src);
+        return (
+          <div class="slide-item">
+            <div class="image-wrapper">
+              <Image
+                class="image"
+                src={imageMetaData}
+                alt={`Slider ${index + 1}`}
+                widths={[400, 640, 960, 1280]}
+                sizes="(max-width: 768px) 100vw"
+                priority={index === 0}
+                quality={80}
+              />
+            </div>
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="counter" data-counter>
+      01 / {totalLabel}
+    </div>
+
+    {images.length > 1 && (
+      <div class="controls">
+        <IconButton
+          iconSize="3"
+          variant="background"
+          aria-label="Previous image"
+          data-prev-btn
+        >
+          &lt;
+        </IconButton>
+        <IconButton
+          iconSize="3"
+          variant="background"
+          aria-label="Next image"
+          data-next-btn
+        >
+          &gt;
+        </IconButton>
+      </div>
+    )}
+  </div>
+)}
+
+<script>
+  const sliders = document.querySelectorAll<HTMLElement>("[data-image-slider]");
+
+  sliders.forEach((slider) => {
+    const total = Number(slider.dataset.total || "0");
+    if (total <= 0) {
+      return;
+    }
+
+    const wrapper = slider.querySelector<HTMLElement>("[data-image-wrapper]");
+    const counter = slider.querySelector<HTMLElement>("[data-counter]");
+    const prevBtn = slider.querySelector<HTMLElement>("[data-prev-btn]");
+    const nextBtn = slider.querySelector<HTMLElement>("[data-next-btn]");
+
+    let currentIndex = 0;
+
+    const format = (num: number) => num.toString().padStart(2, "0");
+
+    const updateSlider = () => {
+      if (wrapper) {
+        wrapper.style.transform = `translateX(-${currentIndex * 100}%)`;
+      }
+      if (counter) {
+        counter.textContent = `${format(currentIndex + 1)} / ${format(total)}`;
+      }
+    };
+
+    prevBtn?.addEventListener("click", () => {
+      currentIndex = currentIndex === 0 ? total - 1 : currentIndex - 1;
+      updateSlider();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      currentIndex = currentIndex === total - 1 ? 0 : currentIndex + 1;
+      updateSlider();
+    });
+  });
+</script>
+
+<style>
+  .slider-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--card-radius);
+  }
+
+  .image-wrapper {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    position: relative;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .slide-item {
+    position: relative;
+    min-width: 100%;
+    height: 100%;
+  }
+
+  .image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--card-radius);
+  }
+
+  .slide-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .controls {
+    display: flex;
+    gap: 4px;
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    z-index: 10;
+  }
+
+  .counter {
+    position: absolute;
+    bottom: 22px;
+    left: 16px;
+    font-size: 12px;
+    color: var(--text-muted);
+    letter-spacing: 1.1;
+    z-index: 10;
+  }
+</style>

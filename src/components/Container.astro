@@ -1,0 +1,47 @@
+---
+import type { HTMLAttributes } from "astro/types";
+
+type Props = HTMLAttributes<"section">;
+
+const { class: className, ...rest } = Astro.props;
+---
+
+<section class:list={["container", className]} {...rest}>
+  <slot />
+</section>
+
+<style>
+  .container {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    width: 100%;
+    margin-inline: auto;
+    padding-block: 48px;
+    padding-inline: 24px;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      width: 576px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .container {
+      width: 720px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      width: 960px;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .container {
+      width: 1200px;
+    }
+  }
+</style>
