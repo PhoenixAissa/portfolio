@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Title from "./Title.astro";
+import Text from "./Text.astro";
+import { toReadableDate } from "@/utils/to-readable-date";
+
+type Props = {
+  blog: CollectionEntry<"blog">["data"];
+};
+
+const { blog } = Astro.props;
+---
+
+<a class="blog-link" href={"/blog/" + blog.slug}>
+  <article>
+    <Title class="blog-title">{blog.title}</Title>
+    <Text class="blog-date" size="xs" isMuted>
+      {toReadableDate(blog.pubDate)}
+    </Text>
+    <Text class="blog-description">{blog.description}</Text>
+  </article>
+</a>
+
+<style>
+  .link {
+    padding-block: 16px;
+    transition: transform 0.3s ease;
+  }
+
+  .link:hover {
+    transform: scale(1.005);
+  }
+
+  .title {
+    color: var(--primary-foreground);
+    margin-bottom: 8px;
+  }
+
+  .description {
+    margin-top: 4px;
+  }
+</style>
