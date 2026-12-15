@@ -1,0 +1,75 @@
+---
+import Image from "astro/components/Image.astro";
+import type { CollectionEntry } from "astro:content";
+import Text from "./Text.astro";
+import { resolveAssetImage } from "@/utils/asset-image";
+
+type Props = {
+  project: CollectionEntry<"projects">["data"];
+};
+
+const { project } = Astro.props;
+const imageMetaData = await resolveAssetImage(project.images[0]);
+---
+
+<a
+  href={"/projects/" + project.slug}
+  aria-label={"Aissa Bedr Project - " + project.name}
+>
+  <div class="project-card">
+    <div class="project-card-image-cover">
+      <Image
+        class="project-card-image"
+        src={imageMetaData}
+        alt={project.name + " Cover"}
+        widths={[400, 640, 960, 1280]}
+        sizes="(max-width: 768px) 100vw, 50vw"
+        priority
+        quality={80}
+      />
+    </div>
+    <div class="project-card-content">
+      <Text class="project-card-name">{project.name}</Text>
+    </div>
+  </div>
+</a>
+
+<style>
+  .project-card {
+    width: 100%;
+    height: 100%;
+    border-radius: var(--card-radius);
+    background-color: var(--bg-muted);
+    border: 1px solid var(--border);
+    cursor: pointer;
+  }
+
+  .project-card-image-cover {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--background);
+    border-bottom: 1px solid var(--border);
+    border-top-left-radius: var(--card-radius);
+    border-top-right-radius: var(--card-radius);
+  }
+
+  .project-card-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-top-left-radius: var(--card-radius);
+    border-top-right-radius: var(--card-radius);
+  }
+
+  .project-card-content {
+    padding: 16px 8px;
+  }
+
+  .project-card-name {
+    font-family: var(--font-montserrat);
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+</style>
