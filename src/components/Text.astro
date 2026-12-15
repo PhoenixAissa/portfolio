@@ -1,23 +1,68 @@
 ---
-import type { HTMLAttributes } from "astro/types";
+import { type HTMLAttributes } from "astro/types";
 
-type Props = HTMLAttributes<"p">;
+type TextTag = "p" | "span" | "div";
+type TextSize = "lg" | "md" | "sm" | "xs";
 
-const { class: className, ...rest } = Astro.props;
+type Props = {
+  as?: TextTag;
+  size?: TextSize;
+  isMuted?: boolean;
+} & HTMLAttributes<"p">;
+
+const {
+  as: Tag = "p",
+  size = "md",
+  isMuted = false,
+  class: className,
+  ...rest
+} = Astro.props;
 ---
 
-<p class:list={["text", className]} {...rest}>
+<Tag
+  class:list={["text", `text-${size}`, isMuted && "text-muted", className]}
+  {...rest}
+>
   <slot />
-</p>
+</Tag>
 
 <style>
   .text {
+    color: var(--foreground);
+    font-weight: 400;
+  }
+
+  .text-muted {
+    color: var(--text-muted);
+  }
+
+  .text-lg {
+    font-size: 20px;
+    line-height: 1.85;
+  }
+
+  .text-md {
     font-size: 18px;
     line-height: 1.9;
   }
 
+  .text-sm {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .text-xs {
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
   @media (min-width: 768px) {
-    .text {
+    .text-lg {
+      font-size: 22px;
+      line-height: 1.85;
+    }
+
+    .text-md {
       font-size: 20px;
       line-height: 1.9;
     }

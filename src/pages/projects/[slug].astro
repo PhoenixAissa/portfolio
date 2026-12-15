@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Text from "@/components/Text.astro";
 import ImageSlider from "@/components/ImageSlider.astro";
+import Title from "@/components/Title.astro";
 
 export async function getStaticPaths() {
   const projects = await getCollection("projects");
@@ -17,11 +18,11 @@ const { project } = Astro.props;
 ---
 
 <Layout>
-  <div class="project">
-    <h1 class="project-name">{project.data.name}</h1>
+  <section class="project">
+    <Title size="lg">{project.data.name}</Title>
     <ImageSlider images={project.data.images} />
     <Text>{project.data.details}</Text>
-  </div>
+  </section>
 </Layout>
 
 <style>
@@ -29,22 +30,5 @@ const { project } = Astro.props;
     display: flex;
     flex-direction: column;
     gap: 32px;
-  }
-
-  .project-name {
-    font-size: 24px;
-    font-weight: 900;
-  }
-
-  @media (min-width: 640px) {
-    .project-name {
-      font-size: 36px;
-    }
-  }
-
-  @media (min-width: 768px) {
-    .project-name {
-      font-size: 42px;
-    }
   }
 </style>

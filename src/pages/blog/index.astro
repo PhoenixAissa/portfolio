@@ -1,8 +1,32 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import Text from "@/components/Text.astro";
+import BlogPost from "@/components/BlogPost.astro";
+
+const posts = (await getCollection("blog")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <Layout>
-  <Text>Publishing soon...</Text>
+  <section class="blog-section">
+    {posts.map((post) => (
+      <BlogPost blog={post.data} />
+    ))}
+  </section>
 </Layout>
+
+<style>
+  :global(body) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+  }
+
+  .blog-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+</style>
