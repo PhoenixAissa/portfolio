@@ -54,12 +54,18 @@ import PdfIcon from "@/components/icons/PdfIcon.astro";
   .about {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 18px;
     margin-top: 32px;
   }
 
   .my-name {
     font-family: var(--font-montserrat);
     font-weight: 600;
+  }
+
+  @media (min-width: 768px) {
+    .about {
+      gap: 20px;
+    }
   }
 </style>
