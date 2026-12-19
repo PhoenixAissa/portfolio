@@ -5,10 +5,20 @@ import IconButton from "@/components/button/IconButton.astro";
 import GithubIcon from "@/components/icons/GithubIcon.astro";
 import EmailIcon from "@/components/icons/EmailIcon.astro";
 import PdfIcon from "@/components/icons/PdfIcon.astro";
+import YoutubeIcon from "@/components/icons/YoutubeIcon.astro";
 ---
 
 <Layout>
   <section class="social">
+    <IconButton
+      as="a"
+      href="https://www.youtube.com/@techwithaissa"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Aissa Bedr Youtube - Tech with Aissa"
+    >
+      <YoutubeIcon aria-hidden="true" focusable="false" />
+    </IconButton>
     <IconButton
       as="a"
       href="https://github.com/PhoenixAissa"
